@@ -1,0 +1,27 @@
+=== Section 5.2: correctness ===
+[5.2] Unmasked tower S-box vs AES S-box, 256 inputs: failures = 0
+[5.2] Masked S-box, every s x every M x 64 mask sets = 4,194,304 evaluations: failures = 0  (1.4s)
+[5.2] Scalar and vectorised implementations agree on 2,000 random cases: True
+
+=== Section 5.2: first-order leakage (Table 2) ===
+[5.2] masked S-box (order of Eq. (34)): 179 intermediates, N = 40,000 per input (10,240,000 evaluations), min p = 0.00262, flagged = 0  (6s)
+      Kolmogorov-Smirnov test that the p-values are uniform: p = 0.87
+[5.2] negative control: mask m_c added last in a_h*a_l: 179 intermediates, N = 40,000 per input (10,240,000 evaluations), min p = 0, flagged = 3  (7s)
+[5.2] negative control: all masks zero: 179 intermediates, N = 40,000 per input (10,240,000 evaluations), min p = 0, flagged = 72  (10s)
+
+=== Section 6.2: operation counts (Tables 3 and 4) ===
+[6.2] Table 4: cost of one S-box evaluation
+                                                          unmasked    masked   ratio
+      Multiplications in GF(2^4)                                 3        12     4.0
+      Multiplications in GF(2^2), incl. inside GF(2^4)          15        60     4.0
+      AND gates                                                 60       240     4.0
+      XOR gates                                                178       560     3.1
+      NOT gates (constant 0x63)                                  4         4     1.0
+      Total gates                                              242       804     3.3
+      Fresh random bits                                          0        18        
+[6.2] Table 3, last row (GF(2^4) operations in one masked inversion): Mult 12, MultConst 2, Square 4
+      GF(2^2) operations in the masked inversion: Mult 12, MultConst 2, Square 6
+[6.2] XOR cost of the linear maps: T 18, T^-1 27, L 32, merged L*T^-1 25
+[3.1] XOR cost of multiplying by q0 = 0x2: 1; by the admissible p0 values: {'0x8': 5, '0x9': 7, '0xa': 5, '0xb': 7, '0xc': 4, '0xd': 6, '0xe': 6, '0xf': 4}
+
+Done in 24s. Output saved to results/run_all_output.txt

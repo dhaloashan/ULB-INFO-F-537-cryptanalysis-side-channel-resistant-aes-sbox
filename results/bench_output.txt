@@ -1,0 +1,6 @@
+[6.3] C correctness check (256 x 256 x 16 masked + 256 unmasked): failures = 0
+[6.3] Table 5, ns per S-box (best of 5 runs of 20000000 calls):
+      table lookup           2.87
+      unmasked tower        68.46   (24x table)
+      masked tower         140.71   (49x table, 2.1x unmasked tower)
+      masked table rebuild  202.2   (one recomputation of 256 entries)

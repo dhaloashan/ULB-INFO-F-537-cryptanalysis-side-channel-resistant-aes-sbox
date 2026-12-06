@@ -1,0 +1,4 @@
+__pycache__/
+.venv/
+c_benchmark/bench
+results/*_quick.txt
